@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_weight_loss_models",
+  "source_file": "sas_submission.sas",
+  "source_blob_sha": "0f0e6cf29d7cbd3a97b983e5dc66192b472b2702",
+  "source_commit": "a9a7d930a132bfe213d98abf5f456fab15ce97e8",
+  "notes": "BMI-change derivation, PROC GLM (RQ1) and PROC LOGISTIC (RQ2) from sas_submission.sas, byte-identical; a 100-row mock cohort DATA step with the same variable names is prepended because the study table work.weight is not in the repo."
+}

@@ -1,0 +1,288 @@
+                                                   The Jenner System              16:52 Thursday, December 3, 2026     1
+
+                                                                                                                 b
+                                                                                                                 m
+                                                                                                                 i
+                                                                                                                 _
+                                                                            H          I   I                     c
+                                                                            y          n   n                     h
+                                                                            p          i   i                     a
+                                                                  P         o          t   t    b                n
+                                                                  r         t          i   i    m         b      g
+                                                              E   e       N h       m  a   a    i    b    m      e
+                                                              t   d       A y       e  l   l    _    m    i      _
+                                                              h   i       F r       t  _   _    I    i    _      p
+                                                            G n   a       L o       f  H   W    n    _    c      e    c
+                                                 b  b b b   e i   b       D i   P   o  e   e    i    f    h      r    h
+    b    b    b    b    b    b    b    b    b    m  m m m   n c   e T     N d   s P r  i   i    t    i    a      c    a
+O   m    m    m    m    m    m    m    m    m    i  i i i   d i H t 2 H C A i O y C m  g   g    i    n    n      e    n
+b   i    i    i    i    i    i    i    i    i    1  1 1 1 i e t T e D L V S s S c O i  h   h    a    a    g      n    g
+s   1    2    3    4    5    6    7    8    9    0  1 2 3 d r y N s M D D H m A h S n  t   t    l    l    e      t    e
+
+1 23.3 23.1 23.2 23.0 22.9 22.7 22.6 22.3 22.3 22.1 . . . 1 1 2 0 0 0 0 0 1 0 0 0 1 0 180  76 23.5 22.1 -1.4 -5.95745 1
+2 29.7 29.1 28.7 28.3   .    .    .    .    .    .  . . . 2 1 3 1 0 0 0 0 1 0 0 1 1 0 175  92 30.0 28.3 -1.7 -5.66667 1
+3 48.3 47.6 46.8 46.3 45.4 45.0   .    .    .    .  . . . 3 1 3 1 0 0 0 0 0 1 1 1 0 1 160 125 48.8 45.0 -3.8 -7.78689 1
+4 36.5 36.0 36.0 35.4 35.3 34.8 34.4 34.3   .    .  . . . 4 0 2 1 0 0 0 1 1 1 0 0 1 1 152  85 36.8 34.3 -2.5 -6.79348 1
+5 43.0 42.4 41.7   .    .    .    .    .    .    .  . . . 5 0 3 0 0 1 0 1 1 0 0 0 0 0 172 129 43.6 41.7 -1.9 -4.35780 0
+
+                                                   The Jenner System              16:52 Thursday, December 3, 2026     2
+
+                                                   The GLM Procedure
+                                                Class Level Information      
+
+                                           Class             Levels  Values  
+                                           --------------  --------  --------
+                                           Gender                 2  0 1     
+                                           Ethnicity              4  0 1 2 3 
+                                           HTN                    2  0 1     
+                                           Prediabetes            2  0 1     
+                                           T2DM                   2  0 1     
+                                           HLD                    2  0 1     
+                                           CVD                    2  0 1     
+                                           NAFLDNASH              2  0 1     
+                                           Hypothyroidism         2  0 1     
+                                           OSA                    2  0 1     
+                                           Psych                  2  0 1     
+                                           PCOS                   2  0 1     
+                                           metformin              2  0 1     
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                             Dependent Variable: bmi_change                      
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  17      73.2153743    4.3067867      3.31    0.0001
+                       Error                  82     106.6905257    1.3011040                    
+                       Corrected Total        99     179.9059000                                 
+
+                                     R-Square  Coeff Var  Root MSE  bmi_change Mean
+                                     --------  ---------  --------  ---------------
+                                     0.406965   -51.3579  1.140659         -2.22100
+
+                         Source                DF    Type I SS  Mean Square   F Value    Pr > F
+                         --------------  --------  -----------  -----------  --------  --------
+                         Initial_Height         1  18.08383693  18.08383693     13.90    0.0004
+                         Initial_Weight         1  40.73193730  40.73193730     31.31    <.0001
+                         Gender                 1   1.59546808   1.59546808      1.23    0.2714
+                         Ethnicity              3   4.10509881   1.36836627      1.05    0.3743
+                         HTN                    1   1.23877795   1.23877795      0.95    0.3321
+                         Prediabetes            1   0.26717053   0.26717053      0.21    0.6516
+                         T2DM                   1   1.59929440   1.59929440      1.23    0.2708
+                         HLD                    1   0.95671502   0.95671502      0.74    0.3937
+                         CVD                    1   0.32090003   0.32090003      0.25    0.6208
+                         NAFLDNASH              1   1.40319837   1.40319837      1.08    0.3021
+                         Hypothyroidism         1   0.04840043   0.04840043      0.04    0.8475
+                         OSA                    1   1.67892790   1.67892790      1.29    0.2593
+                         Psych                  1   0.02698492   0.02698492      0.02    0.8858
+                         PCOS                   1   0.38570092   0.38570092      0.30    0.5876
+                         metformin              1   0.77296271   0.77296271      0.59    0.4431
+
+                         Source                DF  Type III SS  Mean Square   F Value    Pr > F
+                         --------------  --------  -----------  -----------  --------  --------
+                         Initial_Height         1   6.72667414   6.72667414      5.17    0.0256
+                         Initial_Weight         1  36.89526540  36.89526540     28.36    <.0001
+                         Gender                 1   0.75948645   0.75948645      0.58    0.4470
+                         Ethnicity              3   2.33691330   0.77897110      0.60    0.6177
+                         HTN                    1   1.32605062   1.32605062      1.02    0.3157
+                         Prediabetes            1   0.11386411   0.11386411      0.09    0.7681
+                         T2DM                   1   2.32223409   2.32223409      1.78    0.1853
+                         HLD                    1   0.59074408   0.59074408      0.45    0.5023
+                         CVD                    1   0.78014965   0.78014965      0.60    0.4410
+                         NAFLDNASH              1   1.61013064   1.61013064      1.24    0.2692
+                         Hypothyroidism         1   0.00000814   0.00000814      0.00    0.9980
+                         OSA                    1   2.11137570   2.11137570      1.62    0.2063
+                         Psych                  1   0.02921594   0.02921594      0.02    0.8813
+                         PCOS                   1   0.27863920   0.27863920      0.21    0.6448
+                         metformin              1   0.77296271   0.77296271      0.59    0.4431
+
+                                                  Parameter Estimates                         
+
+                          Parameter               Estimate  Standard Error   t Value  Pr > |t|
+                          ----------------  --------------  --------------  --------  --------
+                          Intercept         -3.847179955 B      2.44846907     -1.57    0.1200
+                          Initial_Height     0.028747798        0.01264330      2.27    0.0256
+                          Initial_Weight    -0.037094798        0.00696600     -5.33    <.0001
+                          Gender 0          -0.192488844 B      0.25194257     -0.76    0.4470
+                          Gender 1           0.000000000 B               .         .         .
+                          Ethnicity 0       -0.289143136 B      0.34313460     -0.84    0.4019
+                          Ethnicity 1       -0.225954573 B      0.35751594     -0.63    0.5291
+                          Ethnicity 2       -0.430150964 B      0.32869465     -1.31    0.1943
+                          Ethnicity 3        0.000000000 B               .         .         .
+                          HTN 0              0.258999728 B      0.25655191      1.01    0.3157
+                          HTN 1              0.000000000 B               .         .         .
+                          Prediabetes 0     -0.073913396 B      0.24985367     -0.30    0.7681
+                          Prediabetes 1      0.000000000 B               .         .         .
+                          T2DM 0             0.384449111 B      0.28776758      1.34    0.1853
+                          T2DM 1             0.000000000 B               .         .         .
+                          HLD 0             -0.183039254 B      0.27164427     -0.67    0.5023
+                          HLD 1              0.000000000 B               .         .         .
+                          CVD 0             -0.213268594 B      0.27541903     -0.77    0.4410
+                          CVD 1              0.000000000 B               .         .         .
+                          NAFLDNASH 0        0.287287818 B      0.25825138      1.11    0.2692
+                          NAFLDNASH 1        0.000000000 B               .         .         .
+                          Hypothyroidism 0   0.000603291 B      0.24116000      0.00    0.9980
+                          Hypothyroidism 1   0.000000000 B               .         .         .
+                          OSA 0              0.348400013 B      0.27349627      1.27    0.2063
+                          OSA 1              0.000000000 B               .         .         .
+                          Psych 0            0.038298914 B      0.25558333      0.15    0.8813
+                          Psych 1            0.000000000 B               .         .         .
+                          PCOS 0             0.122280162 B      0.26423534      0.46    0.6448
+                          PCOS 1             0.000000000 B               .         .         .
+                          metformin 0        0.216956828 B      0.28148163      0.77    0.4431
+                          metformin 1        0.000000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System              16:52 Thursday, December 3, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.WEIGHT     
+                                      Response Variable          change          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile            
+                                           Probability modeled is change='1'    
+
+                                        Ordered Value  change    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      57
+                                                    2  0                      43
+
+                                                Class Level Information                
+
+                                                                 Design Variables
+                                 Class           Value                                 
+                                 --------------  --------  --------  --------  --------
+                                 Gender          0                1                    
+                                                 1               -1                    
+                                 Ethnicity       0                1         0         0
+                                                 1                0         1         0
+                                                 2                0         0         1
+                                                 3               -1        -1        -1
+                                 HTN             0                1                    
+                                                 1               -1                    
+                                 Prediabetes     0                1                    
+                                                 1               -1                    
+                                 T2DM            0                1                    
+                                                 1               -1                    
+                                 HLD             0                1                    
+                                                 1               -1                    
+                                 CVD             0                1                    
+                                                 1               -1                    
+                                 NAFLDNASH       0                1                    
+                                                 1               -1                    
+                                 Hypothyroidism  0                1                    
+                                                 1               -1                    
+                                 OSA             0                1                    
+                                                 1               -1                    
+                                 Psych           0                1                    
+                                                 1               -1                    
+                                 PCOS            0                1                    
+                                                 1               -1                    
+                                 metformin       0                1                    
+                                                 1               -1                    
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               138.663                   147.236
+                                  SC                141.268                   194.129
+                                  -2 Log L          136.663                   111.236
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     25.4270        17      0.0856
+                                   Score                22.5332        17      0.1651
+                                   Wald                 17.2044        17      0.4406
+
+                                              Type 3 Analysis of Effects              
+
+                                 Effect                DF  Wald Chi-Square  Pr > ChiSq
+                                 --------------  --------  ---------------  ----------
+                                 Initial_Height         1           3.6897      0.0547
+                                 Initial_Weight         1           0.9900      0.3197
+                                 Gender                 1           0.0790      0.7786
+                                 Ethnicity              3           1.5234      0.6769
+                                 HTN                    1           3.8697      0.0492
+                                 Prediabetes            1           0.6321      0.4266
+                                 T2DM                   1           0.4494      0.5026
+                                 HLD                    1           0.1824      0.6693
+                                 CVD                    1           0.3813      0.5369
+                                 NAFLDNASH              1           6.8907      0.0087
+                                 Hypothyroidism         1           0.3743      0.5407
+                                 OSA                    1           3.2759      0.0703
+                                 Psych                  1           0.0000      0.9987
+                                 PCOS                   1           0.5319      0.4658
+                                 metformin              1           0.9248      0.3362
+
+                                       Analysis of Maximum Likelihood Estimates                         
+
+               Parameter                       DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+               --------------  --------  --------  --------  --------------  ---------------  ----------
+               Intercept                        1    8.3331          5.0112           2.7653      0.0963
+               Initial_Height                   1   -0.0517          0.0269           3.6897      0.0547
+               Initial_Weight                   1    0.0139          0.0140           0.9900      0.3197
+               Gender          0                1    0.0706          0.2510           0.0790      0.7786
+               Ethnicity       0                1    0.0527          0.4447           0.0141      0.9056
+               Ethnicity       1                1   -0.1530          0.4753           0.1036      0.7475
+               Ethnicity       2                1    0.4516          0.4255           1.1268      0.2885
+               HTN             0                1   -0.5289          0.2689           3.8697      0.0492
+               Prediabetes     0                1    0.2076          0.2611           0.6321      0.4266
+               T2DM            0                1   -0.2004          0.2990           0.4494      0.5026
+               HLD             0                1    0.1183          0.2770           0.1824      0.6693
+               CVD             0                1    0.1751          0.2836           0.3813      0.5369
+               NAFLDNASH       0                1   -0.7317          0.2787           6.8907      0.0087
+               Hypothyroidism  0                1   -0.1512          0.2472           0.3743      0.5407
+               OSA             0                1   -0.5181          0.2862           3.2759      0.0703
+               Psych           0                1  4.251E-4          0.2561           0.0000      0.9987
+               PCOS            0                1   -0.1949          0.2672           0.5319      0.4658
+               metformin       0                1   -0.2835          0.2948           0.9248      0.3362
+
+                                                 Odds Ratio Estimates                       
+
+                                                                  95% Wald Confidence Limits
+                           Effect                 Point Estimate                            
+                           ---------------------  --------------  ------------  ------------
+                           Initial_Height                  0.950         0.901         1.001
+                           Initial_Weight                  1.014         0.987         1.042
+                           Gender 0 vs 1                   1.152         0.430         3.081
+                           Ethnicity 0 vs 3                1.498         0.387         5.804
+                           Ethnicity 1 vs 3                1.219         0.287         5.189
+                           Ethnicity 2 vs 3                2.232         0.594         8.395
+                           HTN 0 vs 1                      0.347         0.121         0.996
+                           Prediabetes 0 vs 1              1.515         0.544         4.214
+                           T2DM 0 vs 1                     0.670         0.207         2.162
+                           HLD 0 vs 1                      1.267         0.428         3.752
+                           CVD 0 vs 1                      1.419         0.467         4.314
+                           NAFLDNASH 0 vs 1                0.231         0.078         0.690
+                           Hypothyroidism 0 vs 1           0.739         0.280         1.947
+                           OSA 0 vs 1                      0.355         0.116         1.090
+                           Psych 0 vs 1                    1.001         0.367         2.731
+                           PCOS 0 vs 1                     0.677         0.238         1.930
+                           metformin 0 vs 1                0.567         0.179         1.802
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      78.0  Somers' D     0.561
+                             Percent Discordant      22.0  Gamma         0.561
+                             Percent Tied             0.0  Tau-a         0.278
+                             Pairs                   2451  c             0.780
+

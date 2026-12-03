@@ -1,0 +1,110 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample cohort standing in for the study table work.weight (mock rows, not real patients) */
+3          data work.weight;
+4          	array bmi{13} bmi1-bmi13;
+5          	do id = 1 to 100;
+6          		Gender = (ranuni(2022) > 0.5);
+7          		Ethnicity = floor(ranuni(2022)*4);
+8          		HTN = (ranuni(2022) < 0.4);
+9          		Prediabetes = (ranuni(2022) < 0.3);
+10         		T2DM = (ranuni(2022) < 0.25);
+11         		HLD = (ranuni(2022) < 0.35);
+12         		CVD = (ranuni(2022) < 0.35);
+13         		NAFLDNASH = (ranuni(2022) < 0.4);
+14         		Hypothyroidism = (ranuni(2022) < 0.35);
+15         		OSA = (ranuni(2022) < 0.3);
+16         		Psych = (ranuni(2022) < 0.4);
+17         		PCOS = (ranuni(2022) < 0.35);
+18         		metformin = (ranuni(2022) < 0.3);
+19         		Initial_Height = round(150 + ranuni(2022)*35);
+20         		Initial_Weight = round(70 + ranuni(2022)*60);
+21         		bmi_Initial = round(Initial_Weight / ((Initial_Height/100)**2), 0.1);
+22         		do k = 1 to 13; bmi{k} = .; end;
+23         		nfu = 3 + floor(ranuni(2022)*8);
+24         		rate = 0.003 + ranuni(2022)*0.012 + metformin*0.0015;
+25         		do k = 1 to nfu;
+26         			bmi{k} = round(bmi_Initial * (1 - k*rate + (ranuni(2022) - 0.5)*0.01), 0.1);
+27         		end;
+28         		output;
+29         	end;
+30         	drop k nfu rate;
+31         run;
+NOTE: DATA WORK.WEIGHT
+
+
+NOTE: The data set WORK.WEIGHT has 100 observations and 30 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33
+34
+35         * calculate change in bmi;
+36         data work.weight;
+37         	 set  work.weight;
+38         bmi_final = coalesce(of bmi13-bmi1);
+39         bmi_change = bmi_final - bmi_Initial;
+40         run;
+NOTE: DATA WORK.WEIGHT
+
+
+NOTE: There were 100 observations read from the data set WORK.WEIGHT.
+NOTE: The data set WORK.WEIGHT has 100 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42
+43         data work.weight;
+44         	 set  work.weight;
+45         * percent is timed 100, so 1 means 1%;
+46         bmi_change_percent = bmi_change / bmi_Initial * 100;
+47         * here <-5 means losing more than 5% bmi;
+48         IF bmi_change_percent  < -5 THEN change = 1;
+49             ELSE change = 0;
+50         run;
+NOTE: DATA WORK.WEIGHT
+
+
+NOTE: There were 100 observations read from the data set WORK.WEIGHT.
+NOTE: The data set WORK.WEIGHT has 100 observations and 34 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         proc print data=work.weight(obs=5);
+52             * VAR Weight Height Age;  /* optional: the VAR statement specifies variables */
+53         run;
+NOTE: PROC PRINT data=WORK.WEIGHT
+
+NOTE: PROC PRINT completed: 5 observations printed, 34 variables
+
+NOTE: There were 5 observations read from the data set WORK.WEIGHT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55
+56         * linear regression for RQ1;
+57         * those with p value < 5% are significant predictors, see anova output;
+58         * see estimation table for sign and magnitidue for interpretation;
+59
+60         PROC GLM DATA=work.weight;
+61         	CLASS Gender	Ethnicity	HTN	Prediabetes	T2DM	HLD	CVD	NAFLDNASH	Hypothyroidism OSA	Psych PCOS metformin;
+62         	MODEL bmi_change = Initial_Height Initial_Weight Gender	Ethnicity	HTN	Prediabetes	T2DM	HLD	CVD	NAFLDNASH	Hypothyroidism OSA	Psych PCOS metformin / solution;
+63         RUN;
+64
+65
+66         * logistic regression for RQ2;
+67         * descending is set to model pr(change =1) instead of Pr(change =0);
+68         * still, check those variable with p value < 0.05 or those categorical with several levels whose F stat has p value smaller than 0.05, to identify significant factors;
+69         PROC logistic DATA=work.weight descending;
+NOTE: PROC GLM data=WORK.WEIGHT
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+70         	CLASS Gender	Ethnicity	HTN	Prediabetes	T2DM	HLD	CVD	NAFLDNASH	Hypothyroidism OSA	Psych PCOS metformin;
+71         	MODEL change = Initial_Height Initial_Weight Gender	Ethnicity	HTN	Prediabetes	T2DM	HLD	CVD	NAFLDNASH	Hypothyroidism OSA	Psych PCOS metformin;
+72         RUN;
+NOTE: PROC LOGISTIC data=WORK.WEIGHT
+
